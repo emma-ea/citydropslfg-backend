@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE resources PUBLIC
+        "-//GlassFish.org//DTD GlassFish Application Server 3.1 Resource Definitions//EN"
+        "http://glassfish.org/dtds/glassfish-resources_1_5.dtd">
+<resources>
+    <jdbc-connection-pool name="citydroplfg-pool"
+                          datasource-classname="org.postgresql.ds.PGSimpleDataSource"
+                          res-type="javax.sql.DataSource"
+                          ping="true"
+                          is-connection-validation-required="true"
+                          connection-validation-method="auto-commit">
+        <property name="User" value="citydroplfg"/>
+        <property name="Password" value="citydroplfg"/>
+        <property name="DatabaseName" value="citydroplfg"/>
+        <property name="ServerName" value="localhost"/>
+        <property name="PortNumber" value="5432"/>
+    </jdbc-connection-pool>
+    <jdbc-resource pool-name="citydroplfg-pool" jndi-name="java:app/jdbc/citydroplfg"/>
+</resources>

@@ -17,14 +17,14 @@ import org.apache.commons.lang3.StringUtils;
 @Stateless
 public class EntityUtils {
     
-    public void idGenerator(AbstractEntity entity, String createdBy) {
+    public void idGenerator(AbstractEntity entity, String actor) {
         if (StringUtils.isBlank(entity.getId())) {
             entity.setId(UUID.randomUUID().toString().replace("-", ""));
             entity.setCreatedAt(LocalDateTime.now());
-            entity.setCreatedBy(createdBy);
+            entity.setCreatedBy(actor);
         } else {
             entity.setUpdatedAt(LocalDateTime.now());
-            entity.setCreatedBy(createdBy);
+            entity.setUpdatedBy(actor);
         }
     }
     

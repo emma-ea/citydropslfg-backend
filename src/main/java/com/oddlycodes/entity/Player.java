@@ -39,6 +39,9 @@ public class Player extends AbstractEntity {
     
     @Column(name = "EMAIL", unique = true)
     private String email;
+
+    @Column(name = "EPIC_ACCOUNT_ID", unique = true)
+    private String epicAccountId;
     
     @JoinColumn(name = "LOCATION")
     @ManyToOne
@@ -57,5 +60,8 @@ public class Player extends AbstractEntity {
     @Column(name = "ACTION_STATUS")
     @Enumerated(EnumType.STRING)
     private ActionStatus actionStatus;
+    
+    @Column(name = "LOGIN_PIN")
+    private String loginPin;
     
 }

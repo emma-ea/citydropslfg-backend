@@ -4,10 +4,14 @@
  */
 package com.oddlycodes.model;
 
+import com.oddlycodes.entity.enums.PlayFormat;
+import com.oddlycodes.entity.enums.PlayLevel;
+import java.time.LocalDateTime;
+
 /**
  *
  * @author root
  */
-public record CityDropRequest(String title, String description) {
+public record CityDropRequest(String title, String description, LocalDateTime dateTime, PlayFormat format, PlayLevel level) {
     
 }

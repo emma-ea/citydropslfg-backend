@@ -5,18 +5,30 @@
 package com.oddlycodes.rest.handler;
 
 import com.oddlycodes.exception.AppException;
+import com.oddlycodes.model.ApiResponse;
+import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
-import org.eclipse.microprofile.rest.client.ext.ResponseExceptionMapper;
+import jakarta.ws.rs.ext.ExceptionMapper;
+import jakarta.ws.rs.ext.Provider;
 
 /**
  *
  * @author root
  */
-public class AppExceptionMapper implements ResponseExceptionMapper<AppException> {
+@Provider
+public class AppExceptionMapper implements ExceptionMapper<AppException> {
 
     @Override
-    public AppException toThrowable(Response rspns) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Response toResponse(AppException exception) {
+        var body = new ApiResponse();
+        body.setCode("01");
+        body.setStatus("ERROR");
+        body.setMessage(exception.getMessage());
+
+        return Response.status(Response.Status.BAD_REQUEST)
+                .type(MediaType.APPLICATION_JSON)
+                .entity(body)
+                .build();
     }
-    
+
 }
