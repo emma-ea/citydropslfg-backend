@@ -25,17 +25,17 @@ public class DatabaseService {
         return em;
     }
     
-    public <T> List fetch(T entity) {
-        Query query = em.createQuery("SELECT e FROM " + entity.getClass().getSimpleName() + " "
+    public List fetch(Class entity) {
+        Query query = em.createQuery("SELECT e FROM " + entity.getSimpleName() + " e "
                 + "WHERE e.deleted = FALSE OR e.deleted IS NULL "
-                + "ORDER BY c.createdAt DESC");
+                + "ORDER BY e.createdAt DESC");
         return query.getResultList();
     }
     
-    public <T> List fetchById(T entity, String id) {
-        Query query = em.createQuery("SELECT e FROM " + entity.getClass().getSimpleName() + " "
+    public List fetchById(Class entity, String id) {
+        Query query = em.createQuery("SELECT e FROM " + entity.getSimpleName() + " e "
                 + "WHERE e.id = :entityId AND (e.deleted = FALSE OR e.deleted IS NULL) "
-                + "ORDER BY c.createdAt DESC");
+                + "ORDER BY e.createdAt DESC");
         query.setParameter("entityId", id);
         return query.getResultList();
     }

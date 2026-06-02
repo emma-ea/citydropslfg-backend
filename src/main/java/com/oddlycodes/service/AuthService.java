@@ -126,4 +126,12 @@ public class AuthService {
         return player;
     }
 
+    public Player retrievePlayer(String id) {
+        List<Player> players = dbService.fetchById(Player.class, id);
+        if (players.isEmpty()) {
+            throw new AppException("No player with id provided");
+        }
+        return players.get(0);
+    }
+
 }

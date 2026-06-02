@@ -15,6 +15,7 @@ public record EpicUserInfo(
         @JsonbProperty("account_id") String accountId,
         @JsonbProperty("display_name") String displayName,
         @JsonbProperty("preferred_language") String preferredLanguage,
-        String email) {
+        String email,
+        String country) {
 
 }

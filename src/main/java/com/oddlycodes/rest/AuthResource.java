@@ -6,11 +6,13 @@ package com.oddlycodes.rest;
 
 import com.oddlycodes.config.AuthenticatedPlayer;
 import com.oddlycodes.config.Secured;
+import com.oddlycodes.entity.Player;
 import com.oddlycodes.exception.AppException;
 import com.oddlycodes.model.ApiResponse;
 import com.oddlycodes.model.AuthInitiateRequest;
 import com.oddlycodes.model.AuthInitiateResponse;
 import com.oddlycodes.model.PinRequest;
+import com.oddlycodes.model.PlayerInfoResponse;
 import com.oddlycodes.service.AuthService;
 import com.oddlycodes.service.AuthSessionRegistry;
 import jakarta.inject.Inject;
@@ -89,6 +91,20 @@ public class AuthResource {
             }
         }
 
+    }
+    
+    @GET
+    @Path("/me")
+    @Secured
+    public Response userProfile() {
+        Player player = authService.retrievePlayer(authPlayer.getId());
+        PlayerInfoResponse playerRes = PlayerInfoResponse.from(player);
+        var api = new ApiResponse();
+        api.setCode("00");
+        api.setMessage("Player profile retrieved");
+        api.setStatus("AUTH_PLAYER_PROFILE");
+        api.setData(playerRes);
+        return Response.ok().entity(api).build();
     }
 
     private String generateEpicUrl(String state) {

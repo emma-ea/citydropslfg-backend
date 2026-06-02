@@ -21,6 +21,7 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Base64;
+import java.util.logging.Logger;
 import org.eclipse.microprofile.config.inject.ConfigProperty;
 
 /**
@@ -52,6 +53,9 @@ public class EpicOAuthClient {
 
     private HttpClient http;
     private Jsonb jsonb;
+    
+    @Inject
+    private Logger logger;
 
     @PostConstruct
     void init() {
@@ -81,6 +85,7 @@ public class EpicOAuthClient {
         if (res.statusCode() != 200) {
             throw new AppException("Epic token exchange returned " + res.statusCode() + ": " + res.body());
         }
+        logger.fine("exchangeCode >>>>>>>>>>>>>>>>> " + res.body());
         return jsonb.fromJson(res.body(), EpicTokenResponse.class);
     }
 
@@ -97,6 +102,7 @@ public class EpicOAuthClient {
         if (res.statusCode() != 200) {
             throw new AppException("Epic userinfo returned " + res.statusCode() + ": " + res.body());
         }
+        logger.fine("fetchUserInfo >>>>>>>>>>>>>>>>> " + res.body());
         return jsonb.fromJson(res.body(), EpicUserInfo.class);
     }
 
