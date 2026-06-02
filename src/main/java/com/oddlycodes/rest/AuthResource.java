@@ -192,6 +192,20 @@ public class AuthResource {
                     ex.getMessage());
         }
     }
+    
+    
+    @GET
+    @Path("/logout")
+    @Produces(MediaType.APPLICATION_JSON)
+    @Secured
+    public Response logoutUser() {
+        // TODO: unsubscribe from fcm
+        var api = new ApiResponse();
+        api.setCode("00");
+        api.setMessage("Logout completed");
+        api.setStatus("AUTH_LOGOUT");
+        return Response.ok().entity(api).build();
+    }
 
     private static String enc(String s) {
         return URLEncoder.encode(s, StandardCharsets.UTF_8);

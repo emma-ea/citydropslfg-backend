@@ -15,6 +15,7 @@ import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.logging.Logger;
 import org.apache.commons.lang3.StringUtils;
 
 /**
@@ -40,18 +41,24 @@ public class AuthService {
 
     @Inject
     private AuthSessionRegistry registry;
+    
+    @Inject
+    private Logger logger;
 
     public void completeEpicAuth(String sessionId, String code) {
         if (registry.findSerial(sessionId).isEmpty()) {
             throw new AppException("Unknown or expired auth session");
         }
 
+        logger.info("completeEpicAuth >>>>>>>>>>> 1");
         EpicTokenResponse token = epicClient.exchangeCode(code);
+        logger.info("completeEpicAuth >>>>>>>>>>> 2");
         EpicUserInfo info = epicClient.fetchUserInfo(token.accessToken());
+        logger.info("completeEpicAuth >>>>>>>>>>> 3");
 
         Player player = upsertPlayer(info);
         String jwt = jwtProvider.issue(player.getId(), player.getUsername(), player.getPlayerHandle());
-
+        logger.info("completeEpicAuth >>>>>>>>>>> 4");
         registry.deliverJwt(sessionId, jwt);
     }
 

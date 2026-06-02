@@ -85,7 +85,7 @@ public class EpicOAuthClient {
         if (res.statusCode() != 200) {
             throw new AppException("Epic token exchange returned " + res.statusCode() + ": " + res.body());
         }
-        logger.fine("exchangeCode >>>>>>>>>>>>>>>>> " + res.body());
+        logger.info("exchangeCode >>>>>>>>>>>>>>>>> " + res.body());
         return jsonb.fromJson(res.body(), EpicTokenResponse.class);
     }
 
@@ -102,7 +102,7 @@ public class EpicOAuthClient {
         if (res.statusCode() != 200) {
             throw new AppException("Epic userinfo returned " + res.statusCode() + ": " + res.body());
         }
-        logger.fine("fetchUserInfo >>>>>>>>>>>>>>>>> " + res.body());
+        logger.info("fetchUserInfo >>>>>>>>>>>>>>>>> " + res.body());
         return jsonb.fromJson(res.body(), EpicUserInfo.class);
     }
 
